@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pesquisa Financeiro no Piloto Automatico
 
-## Getting Started
+Formulario publico da Tese B para pesquisa de mercado sobre BPO financeiro AI-first em empresas brasileiras de servicos B2B.
 
-First, run the development server:
+## O que este projeto faz
+
+- Exibe um formulario publico, mobile-first e sem login.
+- Coleta respostas da pesquisa e envia para rota server-side do Next.js.
+- Persiste respostas no Supabase em tabela dedicada da Tese B.
+- Segue o design-guide da Nocobi para identidade visual.
+
+## Estrutura principal
+
+- `src/app/page.tsx` - formulario e fluxo visual
+- `src/app/api/submissions/route.ts` - envio server-side para Supabase
+- `src/lib/submission.ts` - schema de validacao do payload
+- `src/lib/supabase-admin.ts` - cliente Supabase com service role no servidor
+- `supabase/schema.sql` - SQL para criar tabela da Tese B
+- `SUPABASE_SETUP.md` - passo a passo para setup no Supabase
+
+## Requisitos
+
+- Node.js 20+
+- Conta no Supabase (projeto existente)
+- Conta no Vercel (projeto novo para financial-thesis)
+- Conta no GitHub (repositorio novo para financial-thesis)
+
+## Rodando localmente
+
+1. Instale as dependencias:
+
+```bash
+npm install
+```
+
+2. Crie `.env.local` com base em `.env.example`.
+
+3. Inicie o servidor de desenvolvimento:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Abra http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variaveis de ambiente
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Use apenas `.env.local` para segredos locais. Nunca envie esse arquivo ao GitHub.
 
-## Learn More
+```env
+SUPABASE_URL=https://your-project-ref.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+SUPABASE_TABLE_NAME=financial_research_submissions
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Supabase
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Use o projeto Supabase existente.
+2. Execute o SQL de `supabase/schema.sql` para criar tabela nova da Tese B.
+3. Mantenha RLS habilitado.
+4. Teste um envio real e valide no Table Editor.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Guia completo em `SUPABASE_SETUP.md`.
 
-## Deploy on Vercel
+## Seguranca
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Nunca commite `.env.local`.
+- Nunca coloque service role key ou dados pessoais no GitHub.
+- O frontend nao escreve direto no Supabase.
+- O insert acontece somente pela rota server-side.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy no Vercel
+
+1. Crie repositorio novo no GitHub para `financial-thesis`.
+2. Importe esse repositorio em projeto novo no Vercel.
+3. Adicione variaveis de ambiente em preview e production.
+4. Faça deploy da branch principal.
+5. Teste uma submissao na URL publicada e confira no Supabase.
+
+## Scripts
+
+```bash
+npm run dev
+npm run build
+npm run start
+npm run lint
+```
+
+## Observacao
+
+Este projeto foi montado para validacao de tese de mercado. Trate os dados coletados com cuidado e conforme LGPD.
